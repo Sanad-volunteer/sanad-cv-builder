@@ -7,7 +7,7 @@ const BUSY = [429, 500, 502, 503, 504] // temporary problems (429 = free models 
 const fail = (status, msg) => { const e = new Error(msg); e.status = status; return e }
 
 // Returns { text, finish } where finish is "stop" or "length" (answer cut off).
-export async function callAI({ system, user, temperature = 0.3, maxTokens = 4000, json = true }, tries = 3, deadlineMs = 0) {
+export async function callAI({ system, user, temperature = 0.3, maxTokens = 4000 }, tries = 3, deadlineMs = 0) {
   const end = deadlineMs ? Date.now() + deadlineMs : 0
   const model = process.env.OPENROUTER_MODEL || 'nvidia/nemotron-3.5-super-vl:free'
   const body = JSON.stringify({

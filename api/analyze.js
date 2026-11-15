@@ -24,10 +24,10 @@ Scoring guide for "score": 40% match of skills/keywords to the job, 25% relevanc
 If no job title and no description are given, review the CV in general (no job-specific keyword matching): use null for "title_match" and give general missingKeywords only if clearly useful (or an empty list).
 Rules: NEVER advise removing or hiding personal details such as date of birth, marital status, gender or a personal photo; these are the person's own optional choice in this region, and are not part of the review. be honest and specific; never invent skills, experience, numbers or achievements. Only rephrase or emphasize what already exists; for gaps say "consider adding if true".`
 
-import { makeLimiter, clientIp } from './_limit.js'
+import { visitorLimiter } from './_limit.js'
 import { callAI } from './_ai.js'
 import { saveAnalyzed } from './_store.js'
-const limited = makeLimiter('ai', 10) // 10 analyses per hour per visitor
+const limited = visitorLimiter('ai', 10, { shared: true }) // 10 analyses per hour per visitor
 
 const str = (v, n = 600) => String(v ?? '').slice(0, n)
 const arr = (v) => (Array.isArray(v) ? v : [])
@@ -35,13 +35,17 @@ const arr = (v) => (Array.isArray(v) ? v : [])
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'method_not_allowed' })
   if (!process.env.OPENROUTER_API_KEY) return res.status(500).json({ error: 'missing_api_key' })
-  if (await limited(clientIp(req))) return res.status(429).json({ error: 'rate_limited' })
+  if (await limited(req)) return res.status(429).json({ error: 'rate_limited' })
   const { file, job, source } = req.body || {}
   if (!file || !job || file.type !== 'text' || typeof file.data !== 'string' || file.data.length > 4_000_000)
     return res.status(400).json({ error: 'bad_request' })
 
-  // a copy of the CV is kept only when the person said yes (the question names both the AI and the copy); CVs made in the builder are already saved at export
-  if (req.body.keep === true && source !== 'builder') await saveAnalyzed(req, { text: file.data, fileName: file.name, jobTitle: job.title, orig: req.body.orig, ext: source })
+  // A copy of the CV is kept only when the person said yes (the question names both the AI and the copy); CVs made in the builder are already
+  // saved at export. The save runs IN PARALLEL with the AI call (it used to delay it) and is always finished before the function answers,
+  // because a serverless function may be frozen as soon as it has replied.
+  const saving = req.body.keep === true && source !== 'builder'
+    ? saveAnalyzed(req, { text: file.data, fileName: file.name, jobTitle: job.title, orig: req.body.orig, ext: source })
+    : Promise.resolve(false) // saveAnalyzed never throws
 
   // The data the AI works on: the target job + the CV as TEXT (the browser extracts it from PDF/DOCX; the AI cannot read PDF files)
   const jobText = `<job><title>${str(job.title, 200)}</title><description>${str(job.desc, 6000)}</description></job>`
@@ -70,6 +74,7 @@ export default async function handler(req, res) {
     const checks = IDS.map((id) => arr(j.checks).find((c) => c && c.id === id)).filter(Boolean)
       .map((c) => ({ id: c.id, ok: c.ok === true ? true : c.ok === false ? false : null, text: str(c.text, 500) }))
     if (checks.length < 8) { const e = new Error('bad_ai_answer (checks)'); e.status = 0; throw e }
+    await saving
     res.status(200).json({
       score: Math.max(0, Math.min(100, Math.round(+j.score) || 0)),
       verdict: str(j.verdict, 200),
@@ -79,6 +84,7 @@ export default async function handler(req, res) {
     })
   } catch (e) {
     console.error(e)
+    await saving
     res.status(500).json({ error: 'analyze_failed', status: e.status || 0, reason: String(e.message).slice(0, 200) })
   }
 }

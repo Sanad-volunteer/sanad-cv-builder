@@ -1,7 +1,7 @@
 import nodemailer from 'nodemailer'
 import { makePdf } from './_pdf.js'
 import { cvHtml, cvFileName } from './_cv.js'
-import { makeLimiter, clientIp } from './_limit.js'
+import { makeLimiter, visitorLimiter } from './_limit.js'
 import { saveCv } from './_store.js'
 
 // ---------- Edit the email wording here ----------
@@ -43,7 +43,10 @@ const EMAIL = (name, cvInner = '') => `<div style="max-width:640px;margin:0 auto
   ${FOOTER}
 </div>`
 
-const limited = makeLimiter('mail', 5) // 5 emails per hour per visitor
+// The mail account belongs to the foundation, so it must not become a spam relay. Three independent limits (all shared across instances):
+const byVisitor = visitorLimiter('mail', 5, { shared: true })      // 5 e-mails per hour per browser (shared IP ceiling applies, see visitorLimiter)
+const byRecipient = makeLimiter('mailto', 3, { shared: true })  // 3 e-mails per hour to the same address (stops one person being flooded)
+const overall = makeLimiter('mailall', +process.env.MAIL_DAILY_MAX || 300, { shared: true }) // total per day (Gmail itself blocks around 500)
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'method_not_allowed' })
@@ -55,7 +58,8 @@ export default async function handler(req, res) {
   const pass = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '') // Google shows the app password in groups with spaces
   if (!user || !pass) return res.status(500).json({ error: 'missing_mail_config' })
 
-  if (await limited(clientIp(req))) return res.status(429).json({ error: 'rate_limited' })
+  const recipient = String(to).trim().toLowerCase()
+  if ((await byVisitor(req)) || (await byRecipient(recipient)) || (await overall('all', 86400))) return res.status(429).json({ error: 'rate_limited' })
 
   try {
     // Preferred: the CV as a PDF attachment. If PDF generation fails, send the CV inside the email body instead.
@@ -66,7 +70,7 @@ export default async function handler(req, res) {
     const transporter = nodemailer.createTransport({ service: 'gmail', auth: { user, pass } })
     await transporter.sendMail({
       from: `"${SENDER_NAME}" <${user}>`,
-      to,
+      to: recipient,
       subject: SUBJECT(name),
       html: pdf ? EMAIL(name) : cvHtml(cv, { wrap: (inner) => EMAIL(name, inner) }),
       attachments: pdf ? [{ filename: `${cvFileName(name)}.pdf`, content: pdf, contentType: 'application/pdf' }] : [],
