@@ -1,7 +1,5 @@
-// One spelling for each Syrian city, whatever the person typed in the free-text "city" field of the form
-// ("Damascus", "damascus", "دمشق", "سوريا / دمشق", "طرطوس - سوريا" ...). Used by the admin page only (display, filter, search, Excel);
-// the stored data is not changed. Names that are not in the list are kept as typed (with the country word removed).
-// To add a city: add [arabic name, ...other spellings] to CITIES.
+// وظيفة الملف هي ظهور اسماء المدن في صفحة الادمن بشكل متسق حتى لو اختلفت صيغة الكتابة في انشاء السيرة الذاتية
+// the stored data is not changed. Names that are not in the list are kept as typed .
 const CITIES = [
   ['دمشق', 'damascus', 'dimashq', 'damas', 'الشام', 'sham', 'ash sham'],
   ['ريف دمشق', 'rif dimashq', 'rural damascus', 'damascus countryside', 'damascus suburbs', 'damascus rural'],
