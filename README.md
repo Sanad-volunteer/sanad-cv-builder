@@ -11,7 +11,7 @@ Export (download / e-mail)        ──POST─▶ /api/send-email PDF + mail (n
 CV analyzer page                  ──POST─▶ /api/analyze    CV text + job → JSON review ──▶ OpenRouter (LLM)
 Skill suggestions in the wizard   ──POST─▶ /api/skills     job title → skills        ──▶ OpenRouter (LLM)
 Admin page (#admin)               ──────▶  /api/admin      list / download / delete  ──▶ Supabase (Postgres)
-Status check                      ──GET──▶ /api/ai-check   is the AI reachable?      ──▶ OpenRouter
+Status check                      ──GET──▶ /api/ai-check   is the AI model (Nvidia model) reachable?      ──▶ OpenRouter
 In-browser fallback analyzer (no server, no AI)
 ```
 
