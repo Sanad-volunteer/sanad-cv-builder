@@ -4,7 +4,7 @@ const M = {
   en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
 }
 const T = {
-  ar: { summary: 'نبذة', skills: 'المهارات', tech: 'المهارات التقنية', soft: 'المهارات الشخصية', langs: 'اللغات', courses: 'الدورات وورش العمل', edu: 'التعليم', exp: 'الخبرات', vol: 'العمل التطوعي', confs: 'المؤتمرات', now: 'حتى الآن' },
+  ar: { summary: 'نبذة', skills: 'المهارات', tech: 'المهارات التقنية', soft: 'المهارات الشخصية', langs: 'اللغات', courses: 'الكورسات التدريبية', edu: 'التعليم', exp: 'الخبرات', vol: 'العمل التطوعي', confs: 'المؤتمرات', now: 'حتى الآن' },
   en: { summary: 'Summary', skills: 'Skills', tech: 'Technical', soft: 'Interpersonal Skills', langs: 'Languages', courses: 'Courses & Workshops', edu: 'Education', exp: 'Work Experience', vol: 'Volunteer Work', confs: 'Conferences', now: 'Present' },
 }
 import { TPL_CSS, tplOf } from './_tpl.js'
@@ -41,7 +41,7 @@ const bullets = (t) => {
   return l.length ? `<ul>${l.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : ''
 }
 // "Company - Job title" on one line (company in bold)
-const jobRow = (i, l) => `<div class="r"><span class="l">${i.company ? `<b>${esc(i.company)}</b>${i.title ? ` - <i class="jt">${esc(i.title)}</i>` : ''}` : `<b>${esc(i.title)}</b>`}</span><span>${range(i.start, i.end, l)}</span></div>`
+const jobRow = (i, l) => `<div class="r"><span class="l">${i.company ? `<b>${esc(i.company)}</b>${i.title ? ` - <i class="jt">${esc(i.title)}</i>` : ''}` : `<b>${esc(i.title)}</b>`}${i.loc ? esc((l === 'ar' ? '، ' : ', ') + i.loc) : ''}</span><span>${range(i.start, i.end, l)}</span></div>`
 const jobs = (items, h, l) => {
   const f = byRecent(list(items).filter((i) => i.title || i.company))
   return f.length ? sec(h, f.map((i) => `<div>${jobRow(i, l)}${bullets(i.bullets)}</div>`).join('')) : ''
@@ -73,6 +73,9 @@ export function cvHtml(cv, opts = {}) {
     p.email && `<span><bdi>${esc(p.email)}</bdi></span>`,
     p.phone && `<span><bdi>${esc(p.phone)}</bdi></span>`,
     p.link && `<span><bdi><a href="${esc(href(p.link))}">${esc(p.link)}</a></bdi></span>`,
+    p.github && `<span><bdi><a href="${esc(href(p.github))}">${esc(p.github)}</a></bdi></span>`,
+    p.behance && `<span><bdi><a href="${esc(href(p.behance))}">${esc(p.behance)}</a></bdi></span>`,
+    p.portfolio && `<span><bdi><a href="${esc(href(p.portfolio))}">${esc(p.portfolio)}</a></bdi></span>`,
   ].filter(Boolean)
   const personal = [ // line 2: gender, date of birth, marital status
     genderLine && `<span><b>${esc(genderLine[0])}:</b> ${esc(genderLine[1])}</span>`,

@@ -63,9 +63,10 @@ export async function makeDocx(cv) {
   })
   // job: "Company - Job title" on one line (company in bold, title in italics), dates on the other side
   const jobRow = (i) => {
-    if (!i.company) return row(i.title, range(i.start, i.end, l))
-    if (!i.title) return row(i.company, range(i.start, i.end, l))
-    return row([para([run(i.company, { bold: true }), run(' - '), run(i.title, { italics: !rtl })], { keepNext: true })], range(i.start, i.end, l))
+    const loc = i.loc ? [run((rtl ? '، ' : ', ') + i.loc)] : []
+    if (!i.company) return row([para([run(i.title, { bold: true }), ...loc], { keepNext: true })], range(i.start, i.end, l))
+    if (!i.title) return row([para([run(i.company, { bold: true }), ...loc], { keepNext: true })], range(i.start, i.end, l))
+    return row([para([run(i.company, { bold: true }), run(' - '), run(i.title, { italics: !rtl }), ...loc], { keepNext: true })], range(i.start, i.end, l))
   }
   const bullets = (text) =>
     String(text || '').split('\n').map((s) => s.trim()).filter(Boolean)
@@ -84,7 +85,7 @@ export async function makeDocx(cv) {
     p.city && lab(CONTACT[l].city, p.city),
     p.email && [run(p.email, { ltr: true })],
     p.phone && [run(p.phone, { ltr: true })],
-    p.link && [new ExternalHyperlink({ link: href(p.link), children: [new TextRun({ text: String(p.link) + (rtl ? '\u200E' : ''), underline: {} })] })], // trailing LRM keeps a final "/" from jumping to the wrong side in RTL
+    ...['link', 'github', 'behance', 'portfolio'].map((k) => p[k] && [new ExternalHyperlink({ link: href(p[k]), children: [new TextRun({ text: String(p[k]) + (rtl ? '\u200E' : ''), underline: {} })] })]), // trailing LRM keeps a final "/" from jumping to the wrong side in RTL
   ].filter(Boolean)
   const details = [
     dobText(p.dob, l) && [d.dob, dobText(p.dob, l)],
