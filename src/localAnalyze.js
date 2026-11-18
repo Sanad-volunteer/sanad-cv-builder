@@ -54,7 +54,7 @@ const SECTIONS = {
   experience: ['الخبرات', 'الخبره', 'الخبره العمليه', 'الخبرات العمليه', 'الخبره المهنيه', 'الخبرات المهنيه', 'التجربه المهنيه', 'experience', 'work experience', 'professional experience', 'employment', 'employment history', 'work history', 'career history', 'internships'],
   volunteer: ['العمل التطوعي', 'التطوع', 'الاعمال التطوعيه', 'volunteer', 'volunteering', 'volunteer work', 'volunteer experience'],
   languages: ['اللغات', 'اللغه', 'languages', 'language skills'],
-  courses: ['الدورات', 'الدورات وورش العمل', 'الدورات التدريبيه', 'التدريب', 'courses', 'certifications', 'certificates', 'training', 'workshops'],
+  courses: ['الكورسات التدريبيه', 'الكورسات التدريبية', 'الكورسات', 'الدورات', 'الدورات وورش العمل', 'الدورات التدريبيه', 'التدريب', 'courses', 'certifications', 'certificates', 'training', 'workshops'],
 }
 const DEGREE = /bachelor|master|ph\.?d|diploma|university|college|بكالوريوس|ماجستير|دكتوراه|دبلوم|جامعه|الجامعه|معهد/
 

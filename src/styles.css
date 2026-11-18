@@ -515,3 +515,7 @@ button:not(:disabled):active,.btn:active:not(:disabled),.back:active,.add:active
 .modal.notice h3{color:#B34700}
 .alert-ic{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:rgba(242,140,40,.16);color:#D9640A;box-shadow:0 0 0 6px rgba(242,140,40,.08)}
 .modal:has(.alert-ic) p{color:var(--ink);font-size:15px;line-height:1.8}
+
+/* sub-section heading inside a card / an entry */
+.subsec{margin:6px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;font-weight:700;color:var(--navy)}
+.subsec:first-child{margin-top:0;padding-top:0;border-top:0}

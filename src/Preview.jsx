@@ -29,7 +29,7 @@ const dobText = (iso, l) => {
   return month ? `${+m[3]} ${month} ${m[1]}` : ''
 }
 const T = {
-  ar: { summary: 'نبذة', skills: 'المهارات', tech: 'المهارات التقنية', soft: 'المهارات الشخصية', langs: 'اللغات', courses: 'الدورات وورش العمل', edu: 'التعليم', exp: 'الخبرات', vol: 'العمل التطوعي', confs: 'المؤتمرات', now: 'حتى الآن' },
+  ar: { summary: 'نبذة', skills: 'المهارات', tech: 'المهارات التقنية', soft: 'المهارات الشخصية', langs: 'اللغات', courses: 'الكورسات التدريبية', edu: 'التعليم', exp: 'الخبرات', vol: 'العمل التطوعي', confs: 'المؤتمرات', now: 'حتى الآن' },
   en: { summary: 'Summary', skills: 'Skills', tech: 'Technical', soft: 'Interpersonal Skills', langs: 'Languages', courses: 'Courses & Workshops', edu: 'Education', exp: 'Work Experience', vol: 'Volunteer Work', confs: 'Conferences', now: 'Present' },
 }
 
@@ -45,7 +45,7 @@ const Bullets = ({ text }) => {
 }
 const JobRow = ({ i, l }) => (
   <div className="r">
-    <span className="l">{i.company ? <><b>{i.company}</b>{i.title && <> - <i className="jt">{i.title}</i></>}</> : <b>{i.title}</b>}</span>
+    <span className="l">{i.company ? <><b>{i.company}</b>{i.title && <> - <i className="jt">{i.title}</i></>}</> : <b>{i.title}</b>}{i.loc && <>{l === 'ar' ? '، ' : ', '}{i.loc}</>}</span>
     <span>{range(i.start, i.end, l)}</span>
   </div>
 )
@@ -78,7 +78,7 @@ export default function Preview({ cv }) {
     (p.marital === 'single' || p.marital === 'married') && [d.marital, d[p.marital + (p.gender === 'female' ? 'F' : '')]],
   ].filter(Boolean)
   const sep = lang === 'ar' ? '، ' : ', '
-  const contact = [['residence', p.residence], ['city', p.city], ['email', p.email], ['phone', p.phone], ['link', p.link, true]].filter(([, v]) => v) // [key, text, isLink]
+  const contact = [['residence', p.residence], ['city', p.city], ['email', p.email], ['phone', p.phone], ['link', p.link, true], ['github', p.github, true], ['behance', p.behance, true], ['portfolio', p.portfolio, true]].filter(([, v]) => v) // [key, text, isLink]
   const eduF = byRecent(edu.filter((e) => e.school || e.major || e.level))
   const hasJobs = [...exp, ...vol].some((i) => i.title || i.company)
   const empty = !p.name && !p.title && !contact.length && !p.summary && !p.photo && !genderLine && !details.length && !tech.length && !soft.length && !langF.length && !courseF.length && !confF.length && !eduF.length && !hasJobs
@@ -91,6 +91,9 @@ export default function Preview({ cv }) {
     p.email && <span key="em"><bdi>{p.email}</bdi></span>,
     p.phone && <span key="ph"><bdi>{p.phone}</bdi></span>,
     p.link && <span key="ln"><bdi><a href={href(p.link)} target="_blank" rel="noreferrer">{p.link}</a></bdi></span>,
+    p.github && <span key="gh"><bdi><a href={href(p.github)} target="_blank" rel="noreferrer">{p.github}</a></bdi></span>,
+    p.behance && <span key="be"><bdi><a href={href(p.behance)} target="_blank" rel="noreferrer">{p.behance}</a></bdi></span>,
+    p.portfolio && <span key="pf"><bdi><a href={href(p.portfolio)} target="_blank" rel="noreferrer">{p.portfolio}</a></bdi></span>,
   ].filter(Boolean)
   const line2 = [ // gender, date of birth, marital status
     genderLine && <span key="g"><b>{genderLine[0]}:</b> {genderLine[1]}</span>,
