@@ -1,5 +1,5 @@
 import { createContext, lazy, Suspense, useContext, useDeferredValue, useEffect, useId, useRef, useState } from 'react'
-import logo from './assets/sanad-logo.svg'
+import logo from './assets/sanad-logo-light.svg' // white-text version of the logo, sits directly on the navy header
 import Preview, { MONTH_NAMES, LEVELS, EDU_LEVELS } from './Preview.jsx'
 import LangPick from './LangPick.jsx'
 import TplPick from './TplPick.jsx'
@@ -74,6 +74,22 @@ const load = () => {
 }
 
 const STEPS = ['المعلومات الشخصية', 'التعليم', 'الخبرات', 'المهارات', 'اللغات', 'الكورسات التدريبية', 'إضافات', 'التصدير']
+// One address per page: /  /create/language  /create/template  /create/<step>  /analyze  /admin  (the old #admin address still opens the back office)
+const SLUGS = ['personal', 'education', 'experience', 'skills', 'languages', 'courses', 'additional', 'export'] // same order as STEPS
+const toPath = (view, stage, step) => {
+  if (view === 'create') return stage === 'lang' ? '/create/language' : stage === 'tpl' ? '/create/template' : `/create/${SLUGS[step]}`
+  return view === 'analyze' ? '/analyze' : view === 'admin' ? '/admin' : '/'
+}
+const fromPath = (pathname, hash) => {
+  const p = pathname.replace(/\/+$/, '') || '/'
+  if (hash === '#admin' || p === '/admin') return { view: 'admin', stage: 'lang', step: 0 }
+  if (p === '/analyze') return { view: 'analyze', stage: 'lang', step: 0 }
+  const m = /^\/create(?:\/(.+))?$/.exec(p)
+  if (!m) return { view: 'home', stage: 'lang', step: 0 }
+  if (m[1] === 'template') return { view: 'create', stage: 'tpl', step: 0 }
+  const i = SLUGS.indexOf(m[1])
+  return i >= 0 ? { view: 'create', stage: 'form', step: i } : { view: 'create', stage: 'lang', step: 0 }
+}
 const Stepper = ({ step, max, bad, go }) => (
   <ol className="steps no-print">
     {STEPS.map((t, i) => (
@@ -431,13 +447,14 @@ const jobFields = (a, b, c = 'الإنجازات (كل سطر نقطة)', show =
 const ADMIN_TITLE = 'لوحة تحكم السير الذاتية'
 export default function App() {
   const [cv, setCv] = useState(load)
-  const [view, setView] = useState(() => (location.hash === '#admin' ? 'admin' : 'home')) // #admin = back office
+  const [route0] = useState(() => fromPath(location.pathname, location.hash)) // the page the address bar points to when the site opens
+  const [view, setView] = useState(route0.view)
   const [toast, setToast] = useState('')
   const toastTimer = useRef(null)
   const flash = (msg) => { setToast(msg); clearTimeout(toastTimer.current); toastTimer.current = setTimeout(() => setToast(''), 3000) }
   const warn = () => flash('لغة السيرة الحالية هي الإنجليزية، اكتب بالأحرف الإنجليزية فقط')
-  const [step, setStep] = useState(0) // wizard position
-  const [maxStep, setMaxStep] = useState(0) // furthest step reached so far
+  const [step, setStep] = useState(route0.step) // wizard position
+  const [maxStep, setMaxStep] = useState(route0.step) // furthest step reached so far
   const [shown, setShown] = useState([]) // steps where the user tried to continue: only those show red asterisks
   // saved half a second after the last keystroke (not on every letter); also saved at once when the tab is closed or hidden
   useEffect(() => {
@@ -454,7 +471,22 @@ export default function App() {
   const [sugg, setSugg] = useState({ key: '', tech: [], soft: [] })
   const set = (k, v) => setCv((c) => ({ ...c, [k]: v }))
   const setLvl = (skill, k) => setCv((c) => { const lvl = { ...(c.lvl || {}) }; if (k) lvl[skill] = k; else delete lvl[skill]; return { ...c, lvl } })
-  const [stage, setStage] = useState('lang') // 'create' opens on the language screen, then the template screen, then the form
+  const [stage, setStage] = useState(route0.stage) // 'create' opens on the language screen, then the template screen, then the form
+  // keep the address bar in step with the page, and follow the browser's back / forward buttons
+  const synced = useRef(false)
+  useEffect(() => {
+    const path = toPath(view, stage, step)
+    if (location.pathname !== path) history[synced.current ? 'pushState' : 'replaceState'](null, '', path)
+    synced.current = true
+  }, [view, stage, step])
+  useEffect(() => {
+    const onPop = () => {
+      const r = fromPath(location.pathname, location.hash)
+      setView(r.view); setStage(r.stage); setStep(r.step); setMaxStep((m) => Math.max(m, r.step))
+    }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
   const goView = (v) => { setSeed(null); setStage('lang'); setView(v) }
   const analyzeMine = () => { setSeed({ file: { name: cvFileName(cv.p.name), type: 'text', data: cvToText(cv), builder: true }, title: cv.p.title }); setView('analyze') }
   // AI skill suggestions for the job title: shown only when they arrive; any failure (busy, limit...) is silent

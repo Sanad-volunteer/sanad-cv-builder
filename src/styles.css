@@ -3596,3 +3596,13 @@ button:not(:disabled):active,
   height: 3px;
   background: linear-gradient(90deg, var(--teal), var(--orange));
 }
+
+/* header logo sits directly on the header (no white box) */
+.top .logo {
+  background: none;
+  padding: 0;
+}
+
+.top .logo img {
+  height: 34px;
+}
