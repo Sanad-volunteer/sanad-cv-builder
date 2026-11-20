@@ -421,7 +421,8 @@ function PhotoField({ value, onChange, flash }) {
         <button type="button" className="drop" onClick={() => input.current.click()}
           style={{ width: '100%', height: 160, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, padding: 0, color: 'var(--navy)', font: 'inherit' }}>
           <svg viewBox="0 0 24 24" width="46" height="46" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M12 16V4M7 9l5-5 5 5M4 20h16" />
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" />
           </svg>
           <b style={{ fontSize: 13, margin: 0 }}>اختر صورة من جهازك</b>
         </button>
