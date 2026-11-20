@@ -33,19 +33,19 @@ const nd = () => ({ m: '', y: '' })
 const empty = (v) => !String(v ?? '').trim()
 const dEmpty = (d) => !d.y || (d.y !== 'now' && !d.m) // a date needs a year, and a month unless "until now"
 // Experience / volunteer entries: the sections are optional, but an entry the person started to fill needs a job title and a company
-const jobUsed = (i) => !empty(i.title) || !empty(i.company) || !empty(i.bullets) || !!(i.start && i.start.y) || !!(i.end && i.end.y)
-const jobBad = (items) => (items || []).some((i) => jobUsed(i) && (empty(i.title) || empty(i.company)))
+const jobUsed = (i) => !empty(i.title) || !empty(i.company) || !empty(i.loc) || !empty(i.bullets) || !!(i.start && i.start.y) || !!(i.end && i.end.y)
+const jobBad = (items) => (items || []).some((i) => jobUsed(i) && (empty(i.title) || empty(i.company) || empty(i.loc)))
 const blankEdu = () => ({ id: uid(), level: '', school: '', major: '', start: nd(), end: nd() })
 const SKILLS = [['read', 'القراءة'], ['write', 'الكتابة'], ['listen', 'الاستماع'], ['speak', 'المحادثة']] // each language is rated on all four
 const blankLang = () => ({ id: uid(), name: '', native: false, read: '', write: '', listen: '', speak: '' })
 const blankCourse = () => ({ id: uid(), title: '', org: '', date: nd() })
 const blankConf = () => ({ id: uid(), title: '', date: nd() })
-const blankJob = () => ({ id: uid(), title: '', company: '', start: nd(), end: nd(), bullets: '' })
+const blankJob = () => ({ id: uid(), title: '', company: '', loc: '', start: nd(), end: nd(), bullets: '' })
 const initial = () => ({
   schema: SCHEMA,
   lang: 'ar',
   tpl: 'classic', // CV template: 'classic' | 'exec'
-  p: { name: '', title: '', email: '', phone: '', city: '', residence: '', link: '', photo: '', summary: '', dob: '', gender: '', marital: '' },
+  p: { name: '', title: '', email: '', phone: '', city: '', residence: '', link: '', github: '', behance: '', portfolio: '', photo: '', summary: '', dob: '', gender: '', marital: '' },
   tech: [], soft: [], lvl: {}, courses: [], confs: [], langs: [blankLang()], edu: [blankEdu()], exp: [], vol: [],
 })
 const MIGRATIONS = [
@@ -73,7 +73,7 @@ const load = () => {
     return d } catch { return initial() }
 }
 
-const STEPS = ['المعلومات الشخصية', 'التعليم', 'الخبرات', 'المهارات', 'اللغات', 'إضافات', 'التصدير']
+const STEPS = ['المعلومات الشخصية', 'التعليم', 'الخبرات', 'المهارات', 'اللغات', 'الكورسات التدريبية', 'إضافات', 'التصدير']
 const Stepper = ({ step, max, bad, go }) => (
   <ol className="steps no-print">
     {STEPS.map((t, i) => (
@@ -88,6 +88,7 @@ const Stepper = ({ step, max, bad, go }) => (
 const Card = ({ n, title, opt, children }) => (
   <div className="card"><h2>{n && <span className="n">{n}</span>}{title}{opt && <span className="opt-tag">اختياري</span>}</h2>{children}</div>
 )
+const Sub = ({ title }) => <h3 className="subsec full">{title}</h3> // sub-section heading inside a card / an entry
 const Field = ({ label, full, err, htmlFor, children }) => (
   <div className={[full && 'full', err && 'invalid'].filter(Boolean).join(' ')}>
     <label htmlFor={htmlFor}>{label}{err && <span className="star"> *</span>}</label>{children}
@@ -349,14 +350,16 @@ const langFields = (tried) => (it, up) => (
 )
 const confFields = (it, up) => (
   <>
-    <Txt full label="اسم المؤتمر" value={it.title} onChange={(v) => up({ title: v })} />
+    <Txt full label="اسم المؤتمر" placeholder="مثال: مؤتمر التقنية للشباب 2025" value={it.title} onChange={(v) => up({ title: v })} />
+    <Sub title="معلومات إضافية" />
     <DateSel label="التاريخ" value={it.date} onChange={(v) => up({ date: v })} />
   </>
 )
 const courseFields = (tried) => (it, up) => (
   <>
-    <Txt free full label="اسم الدورة أو الورشة" value={it.title} onChange={(v) => up({ title: v })} />
-    <Txt free label="المعهد أو المؤسسة" value={it.org} err={tried && empty(it.org)} onChange={(v) => up({ org: v })} />
+    <Txt free full label="اسم الكورس" placeholder="مثال: دورة UI/UX" value={it.title} onChange={(v) => up({ title: v })} />
+    <Txt free full label="المعهد أو المؤسسة" placeholder="مثال: مؤسسة سند" value={it.org} err={tried && empty(it.org)} onChange={(v) => up({ org: v })} />
+    <Sub title="معلومات إضافية" />
     <DateSel label="تاريخ الإنجاز" value={it.date} onChange={(v) => up({ date: v })} />
   </>
 )
@@ -418,9 +421,11 @@ const jobFields = (a, b, c = 'الإنجازات (كل سطر نقطة)', show =
   <>
     <Txt label={a} value={it.title} err={show && jobUsed(it) && empty(it.title)} placeholder={ph[0]} onChange={(v) => up({ title: v })} />
     <Txt label={b} value={it.company} err={show && jobUsed(it) && empty(it.company)} placeholder={ph[1]} onChange={(v) => up({ company: v })} />
+    <Txt full label="مكان العمل" value={it.loc || ''} err={show && jobUsed(it) && empty(it.loc)} placeholder="مثال: دمشق" onChange={(v) => up({ loc: v })} />
     <DateSel label="تاريخ البدء" value={it.start} onChange={(v) => up({ start: v })} />
     <DateSel label="تاريخ الانتهاء" value={it.end} now onChange={(v) => up({ end: v })} />
-    <Area full label={c} value={it.bullets} onChange={(v) => up({ bullets: v })} />
+    <Sub title="معلومات إضافية" />
+    <Area full label={c} placeholder={ph[2]} value={it.bullets} onChange={(v) => up({ bullets: v })} />
   </>
 )
 
@@ -478,7 +483,7 @@ export default function App() {
   // Which wizard steps still have missing required data (optional steps always pass)
   const stepBad = [
     ['name', 'email', 'phone', 'city', 'residence', 'summary'].some((k) => bad[k]),
-    eduBad, jobBad(cv.exp), bad.tech || bad.soft, langBad, courseBad || jobBad(cv.vol), false,
+    eduBad, jobBad(cv.exp), bad.tech || bad.soft, langBad, courseBad, jobBad(cv.vol), false,
   ]
   const ev = (b, i) => shown.includes(i) && b
   const scrollInvalid = () => setTimeout(() => document.querySelector('.invalid')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80)
@@ -559,13 +564,19 @@ export default function App() {
           {step === 0 && (<>
           <Card n="1" title="المعلومات الشخصية">
             <div className="g">
-              <Txt name="name" autoComplete="name" label="الاسم الكامل" value={cv.p.name} err={ev(bad.name, 0)} onChange={setP('name')} />
-              <Txt name="job-title" autoComplete="organization-title" label="المسمى الوظيفي (اختياري)" value={cv.p.title} onChange={setP('title')} />
-              <Txt name="email" autoComplete="email" label="البريد الإلكتروني" type="email" dir="ltr" value={cv.p.email} err={ev(bad.email, 0)} onChange={setP('email')} />
-              <Txt name="phone" autoComplete="tel" label="رقم الهاتف" type="tel" dir="ltr" value={cv.p.phone} err={ev(bad.phone, 0)} onChange={setP('phone')} />
-              <Txt name="city" autoComplete="address-level2" label="المدينة، الدولة" value={cv.p.city} err={ev(bad.city, 0)} onChange={setP('city')} />
-              <Txt name="residence" autoComplete="off" label="مكان السكن الحالي" value={cv.p.residence} err={ev(bad.residence, 0)} onChange={setP('residence')} />
-              <Txt name="linkedin" autoComplete="url" label="رابط لينكدإن (اختياري)" dir="ltr" placeholder="linkedin.com/in/username" value={cv.p.link} onChange={setP('link')} />
+              <Txt name="name" autoComplete="name" label="الاسم الكامل" placeholder="مثال: أحمد محمد" value={cv.p.name} err={ev(bad.name, 0)} onChange={setP('name')} />
+              <Txt name="email" autoComplete="email" label="البريد الإلكتروني" type="email" dir="ltr" placeholder="name@example.com" value={cv.p.email} err={ev(bad.email, 0)} onChange={setP('email')} />
+              <Txt name="phone" autoComplete="tel" label="رقم الهاتف" type="tel" dir="ltr" placeholder="+963 912 345 678" value={cv.p.phone} err={ev(bad.phone, 0)} onChange={setP('phone')} />
+              <Txt name="city" autoComplete="address-level2" label="المدينة، الدولة" placeholder="مثال: دمشق، سوريا" value={cv.p.city} err={ev(bad.city, 0)} onChange={setP('city')} />
+              <Txt name="residence" autoComplete="off" label="مكان السكن الحالي" placeholder="مثال: دمشق، المزة" value={cv.p.residence} err={ev(bad.residence, 0)} onChange={setP('residence')} />
+              <Area full label="نبذة مختصرة (تعريف قصير بك وبهدفك المهني في جملتين أو ثلاث)" placeholder="مثال: طالب هندسة برمجيات مهتم بتطوير تطبيقات الجوال، أبحث عن فرصة تدريب أنمّي فيها مهاراتي." err={ev(bad.summary, 0)} value={cv.p.summary} onChange={setP('summary')} />
+              <Sub title="روابط التواصل" />
+              <Txt name="linkedin" autoComplete="url" label="Linkedin (اختياري)" dir="ltr" placeholder="linkedin.com/in/username" value={cv.p.link} onChange={setP('link')} />
+              <Txt name="github" autoComplete="url" label="Github (اختياري)" dir="ltr" placeholder="github.com/username" value={cv.p.github} onChange={setP('github')} />
+              <Txt name="behance" autoComplete="url" label="Behance (اختياري)" dir="ltr" placeholder="behance.net/username" value={cv.p.behance} onChange={setP('behance')} />
+              <Txt name="portfolio" autoComplete="url" label="Portfolio website (اختياري)" dir="ltr" placeholder="www.yourwebsite.com" value={cv.p.portfolio} onChange={setP('portfolio')} />
+              <Sub title="معلومات إضافية" />
+              <Txt name="job-title" autoComplete="organization-title" label="المسمى الوظيفي (اختياري)" placeholder="مثال: مصمم UI/UX" value={cv.p.title} onChange={setP('title')} />
               <DateSel day minY={1940} maxY={new Date().getFullYear()} label="تاريخ الميلاد (اختياري)" value={dobParts(cv.p.dob)}
                 onChange={(v) => setP('dob')(v.y && v.m && v.d ? `${v.y}-${String(v.m).padStart(2, '0')}-${String(v.d).padStart(2, '0')}` : '')} />
               <Field label="الجنس (اختياري)">
@@ -574,7 +585,6 @@ export default function App() {
               <Field label="الحالة الاجتماعية (اختياري)">
                 <Select label="الحالة الاجتماعية" value={cv.p.marital} placeholder="اختر" clear="بدون تحديد" options={[['single', cv.p.gender === 'female' ? 'عزباء' : 'أعزب'], ['married', cv.p.gender === 'female' ? 'متزوجة' : 'متزوج']]} onChange={setP('marital')} />
               </Field>
-              <Area full label="نبذة مختصرة (تعريف قصير بك وبهدفك المهني في جملتين أو ثلاث)" placeholder="مثال: طالب هندسة برمجيات مهتم بتطوير تطبيقات الجوال، أبحث عن فرصة تدريب أنمّي فيها مهاراتي." err={ev(bad.summary, 0)} value={cv.p.summary} onChange={setP('summary')} />
               <PhotoField value={cv.p.photo} onChange={setP('photo')} flash={flash} />
             </div>
           </Card>
@@ -589,11 +599,12 @@ export default function App() {
           {step === 2 && (
           <Card n="3" title="الخبرات" opt>
             <p className="note start">رتّب إدخالاتك من الأحدث إلى الأقدم.</p>
-            <List items={cv.exp} onChange={(v) => set('exp', v)} blank={blankJob} optional title="خبرة" addLabel="إضافة خبرة" render={jobFields('المسمى الوظيفي', 'الشركة', 'المسؤوليات والإنجازات (كل سطر نقطة)', shown.includes(2), ['مثال: مصمم UI/UX، متدرب، عمل حر', 'مثال: شركة سند'])} />
+            <List items={cv.exp} onChange={(v) => set('exp', v)} blank={blankJob} optional title="خبرة" addLabel="إضافة خبرة" render={jobFields('المسمى الوظيفي', 'الشركة', 'المسؤوليات والإنجازات (كل سطر نقطة)', shown.includes(2), ['مثال: مصمم UI/UX، متدرب، عمل حر', 'مثال: مؤسسة سند الشباب', 'مثال: صممت واجهات تطبيق جوال استخدمه أكثر من 5000 مستخدم\nمثال: قلّصت زمن تسليم التصاميم بنسبة 30%'])} />
           </Card>
           )}
           {step === 3 && (
           <Card n="4" title="المهارات">
+            <p className="note start">نصيحة: أضف من 5 إلى 10 مهارات تناسب الوظيفة التي تريدها.</p>
             <label className="sw">
               <input type="checkbox" name="levels" role="switch" checked={lvlOn} onChange={(e) => toggleLvl(e.target.checked)} />
               <span className="track" aria-hidden="true" />
@@ -609,18 +620,20 @@ export default function App() {
             <List items={cv.langs} onChange={(v) => set('langs', v)} blank={blankLang} title="لغة" addLabel="إضافة لغة" render={langFields(shown.includes(4))} />
           </Card>
           )}
-          {step === 5 && (<>
-          <Card title="العمل التطوعي" opt>
-            <List items={cv.vol} onChange={(v) => set('vol', v)} blank={blankJob} optional title="عمل تطوعي" addLabel="إضافة عمل تطوعي" render={jobFields('الدور', 'المنظمة', undefined, shown.includes(5), ['مثال: متطوع، منسّق فعاليات', 'مثال: سند الشباب'])} />
+          {step === 5 && (
+          <Card n="6" title="الكورسات التدريبية" opt>
+            <List items={cv.courses} onChange={(v) => set('courses', v)} blank={blankCourse} optional title="كورس" addLabel="إضافة كورس" render={courseFields(shown.includes(5))} />
           </Card>
-          <Card title="الدورات وورش العمل" opt>
-            <List items={cv.courses} onChange={(v) => set('courses', v)} blank={blankCourse} optional title="دورة" addLabel="إضافة دورة أو ورشة" render={courseFields(shown.includes(5))} />
+          )}
+          {step === 6 && (<>
+          <Card title="العمل التطوعي" opt>
+            <List items={cv.vol} onChange={(v) => set('vol', v)} blank={blankJob} optional title="عمل تطوعي" addLabel="إضافة عمل تطوعي" render={jobFields('الدور', 'المنظمة', undefined, shown.includes(6), ['مثال: متطوع، منسّق فعاليات', 'مثال: سند الشباب', 'مثال: نظّمت 3 ورش تدريبية لأكثر من 100 شاب وشابة'])} />
           </Card>
           <Card title="المؤتمرات" opt>
             <List items={cv.confs || []} onChange={(v) => set('confs', v)} blank={blankConf} optional title="مؤتمر" addLabel="إضافة مؤتمر" render={confFields} />
           </Card>
           </>)}
-          {step === 6 && (
+          {step === 7 && (
           <Card n={<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M12 11v6M9.5 14.5L12 17l2.5-2.5" /></svg>} title="المراجعة والتصدير">
             <p className="note start">راجع المعاينة ثم حمّل سيرتك أو أرسلها إلى بريدك.</p>
             <Export cv={cv} onValidate={validate} />
@@ -634,7 +647,7 @@ export default function App() {
           </div>
           <div className="wiz-nav">
             {step > 0 && <button type="button" className="btn ghost" onClick={() => goTo(step - 1)}>السابق</button>}
-            {step < STEPS.length - 1 && <button type="button" className="btn" onClick={next}>التالي</button>}
+            {step < STEPS.length - 1 && <button type="button" className="btn" onClick={next}>{step === STEPS.length - 2 ? 'الانهاء والمراجعة' : 'التالي'}</button>}
           </div>
         </section>
 
