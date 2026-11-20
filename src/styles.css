@@ -3560,7 +3560,7 @@ button:not(:disabled):active,
   }
   .layout .side .paper {
     zoom: .7;
-    max-height: calc((100vh - 140px) / .7);
+    max-height: calc((100vh - 100px) / .7);
   }
   /* fills the screen height, so scrolling is rarely needed */
 }
@@ -3572,6 +3572,7 @@ button:not(:disabled):active,
 }
 
 /* each entry (language 1, experience 2, ...) gets a soft tinted header bar (a light shade of the brand navy) */
+
 .entry-h {
   background: #EEEDF8;
   color: var(--navy);
@@ -3579,4 +3580,19 @@ button:not(:disabled):active,
   margin: -14px -14px 14px;
   padding: 10px 14px;
   border-radius: 11px 11px 0 0;
+}
+
+/* fresher site header: soft navy gradient, light shadow and a thin teal-to-orange strip */
+.top {
+  background: linear-gradient(100deg, var(--navy) 0%, #2B1F9A 100%);
+  box-shadow: 0 2px 14px rgba(26, 20, 100, .22);
+}
+
+.top::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal), var(--orange));
 }
