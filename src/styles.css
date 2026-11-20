@@ -3242,6 +3242,11 @@ button:not(:disabled):active,
   color: var(--navy);
 }
 
+/* the Arabic letter ع sits low in its line box: lift it so it is centred in the circle */
+.lp-card:nth-child(1) .lp-g {
+  padding-bottom: .48em;
+}
+
 .lp-n {
   font-size: 30px;
   font-weight: 800;
