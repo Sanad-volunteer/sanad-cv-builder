@@ -523,9 +523,9 @@ button:not(:disabled):active,.btn:active:not(:disabled),.back:active,.add:active
 /* wider form column, smaller live CV preview (desktop only) */
 @media(min-width:901px){
   .layout{grid-template-columns:minmax(0,1.9fr) minmax(0,.8fr);max-width:1320px}
-  .layout .side .paper{zoom:.7}
+  .layout .side .paper{zoom:.7;max-height:calc((100vh - 140px) / .7)} /* fills the screen height, so scrolling is rarely needed */
 }
 @media print{.layout .side .paper{zoom:1}}
 
-/* each entry (language 1, experience 2, ...) gets a coloured header bar like the page header */
-.entry-h{background:var(--navy);color:#fff;margin:-14px -14px 14px;padding:10px 14px;border-radius:11px 11px 0 0}
+/* each entry (language 1, experience 2, ...) gets a soft tinted header bar (a light shade of the brand navy) */
+.entry-h{background:#EEEDF8;color:var(--navy);border-bottom:1px solid var(--line);margin:-14px -14px 14px;padding:10px 14px;border-radius:11px 11px 0 0}
