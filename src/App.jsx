@@ -357,9 +357,8 @@ const confFields = (it, up) => (
 )
 const courseFields = (tried) => (it, up) => (
   <>
-    <Txt free full label="اسم الكورس" placeholder="مثال: دورة UI/UX" value={it.title} onChange={(v) => up({ title: v })} />
-    <Txt free full label="المعهد أو المؤسسة" placeholder="مثال: مؤسسة سند" value={it.org} err={tried && empty(it.org)} onChange={(v) => up({ org: v })} />
-    <Sub title="معلومات إضافية" />
+    <Txt free full label="اسم الكورس" placeholder="مثال: دورة تصميم تجربة المستخدم (UX)" value={it.title} onChange={(v) => up({ title: v })} />
+    <Txt free label="المعهد أو المؤسسة" placeholder="مثال: أكاديمية سند" value={it.org} err={tried && empty(it.org)} onChange={(v) => up({ org: v })} />
     <DateSel label="تاريخ الإنجاز" value={it.date} onChange={(v) => up({ date: v })} />
   </>
 )
@@ -570,11 +569,6 @@ export default function App() {
               <Txt name="city" autoComplete="address-level2" label="المدينة، الدولة" placeholder="مثال: دمشق، سوريا" value={cv.p.city} err={ev(bad.city, 0)} onChange={setP('city')} />
               <Txt name="residence" autoComplete="off" label="مكان السكن الحالي" placeholder="مثال: دمشق، المزة" value={cv.p.residence} err={ev(bad.residence, 0)} onChange={setP('residence')} />
               <Area full label="نبذة مختصرة (تعريف قصير بك وبهدفك المهني في جملتين أو ثلاث)" placeholder="مثال: طالب هندسة برمجيات مهتم بتطوير تطبيقات الجوال، أبحث عن فرصة تدريب أنمّي فيها مهاراتي." err={ev(bad.summary, 0)} value={cv.p.summary} onChange={setP('summary')} />
-              <Sub title="روابط التواصل" />
-              <Txt name="linkedin" autoComplete="url" label="Linkedin (اختياري)" dir="ltr" placeholder="linkedin.com/in/username" value={cv.p.link} onChange={setP('link')} />
-              <Txt name="github" autoComplete="url" label="Github (اختياري)" dir="ltr" placeholder="github.com/username" value={cv.p.github} onChange={setP('github')} />
-              <Txt name="behance" autoComplete="url" label="Behance (اختياري)" dir="ltr" placeholder="behance.net/username" value={cv.p.behance} onChange={setP('behance')} />
-              <Txt name="portfolio" autoComplete="url" label="Portfolio website (اختياري)" dir="ltr" placeholder="www.yourwebsite.com" value={cv.p.portfolio} onChange={setP('portfolio')} />
               <Sub title="معلومات إضافية" />
               <Txt name="job-title" autoComplete="organization-title" label="المسمى الوظيفي (اختياري)" placeholder="مثال: مصمم UI/UX" value={cv.p.title} onChange={setP('title')} />
               <DateSel day minY={1940} maxY={new Date().getFullYear()} label="تاريخ الميلاد (اختياري)" value={dobParts(cv.p.dob)}
@@ -586,6 +580,11 @@ export default function App() {
                 <Select label="الحالة الاجتماعية" value={cv.p.marital} placeholder="اختر" clear="بدون تحديد" options={[['single', cv.p.gender === 'female' ? 'عزباء' : 'أعزب'], ['married', cv.p.gender === 'female' ? 'متزوجة' : 'متزوج']]} onChange={setP('marital')} />
               </Field>
               <PhotoField value={cv.p.photo} onChange={setP('photo')} flash={flash} />
+              <Sub title="روابط التواصل" />
+              <Txt name="linkedin" autoComplete="url" label="Linkedin (اختياري)" dir="ltr" placeholder="linkedin.com/in/username" value={cv.p.link} onChange={setP('link')} />
+              <Txt name="github" autoComplete="url" label="Github (اختياري)" dir="ltr" placeholder="github.com/username" value={cv.p.github} onChange={setP('github')} />
+              <Txt name="behance" autoComplete="url" label="Behance (اختياري)" dir="ltr" placeholder="behance.net/username" value={cv.p.behance} onChange={setP('behance')} />
+              <Txt name="portfolio" autoComplete="url" label="Portfolio website (اختياري)" dir="ltr" placeholder="www.yourwebsite.com" value={cv.p.portfolio} onChange={setP('portfolio')} />
             </div>
           </Card>
 
@@ -599,7 +598,7 @@ export default function App() {
           {step === 2 && (
           <Card n="3" title="الخبرات" opt>
             <p className="note start">رتّب إدخالاتك من الأحدث إلى الأقدم.</p>
-            <List items={cv.exp} onChange={(v) => set('exp', v)} blank={blankJob} optional title="خبرة" addLabel="إضافة خبرة" render={jobFields('المسمى الوظيفي', 'الشركة', 'المسؤوليات والإنجازات (كل سطر نقطة)', shown.includes(2), ['مثال: مصمم UI/UX، متدرب، عمل حر', 'مثال: مؤسسة سند الشباب', 'مثال: صممت واجهات تطبيق جوال استخدمه أكثر من 5000 مستخدم\nمثال: قلّصت زمن تسليم التصاميم بنسبة 30%'])} />
+            <List items={cv.exp} onChange={(v) => set('exp', v)} blank={blankJob} optional title="خبرة" addLabel="إضافة خبرة" render={jobFields('المسمى الوظيفي', 'الشركة', 'المسؤوليات والإنجازات (كل سطر نقطة)', shown.includes(2), ['مثال: مصمم UI/UX، متدرب، عمل حر', 'مثال: شركة سند', 'مثال: صممت واجهات تطبيق جوال استخدمه أكثر من 5000 مستخدم\nمثال: قلّصت زمن تسليم التصاميم بنسبة 30%'])} />
           </Card>
           )}
           {step === 3 && (
