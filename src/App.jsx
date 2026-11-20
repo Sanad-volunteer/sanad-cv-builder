@@ -284,7 +284,7 @@ function List({ items, onChange, blank, title, addLabel, render, optional }) {
           <div className="g">{render(it, (patch) => upd(it.id, patch))}</div>
         </div>
       ))}
-      {!items.length && <p className="note start">قسم اختياري — أضفه عند الحاجة فقط.</p>}
+      {!items.length && <p className="note start">قسم اختياري</p>}
       <button type="button" className="add" onClick={() => onChange([...items, blank()])}>+ {addLabel}</button>
     </>
   )
@@ -603,7 +603,7 @@ export default function App() {
           )}
           {step === 3 && (
           <Card n="4" title="المهارات">
-            <p className="note start">نصيحة: أضف من 5 إلى 10 مهارات تناسب الوظيفة التي تريدها.</p>
+            <p className="note start">اقتراح: أضف من 6 إلى 12 مهارات تناسب الوظيفة التي تريدها.</p>
             <label className="sw">
               <input type="checkbox" name="levels" role="switch" checked={lvlOn} onChange={(e) => toggleLvl(e.target.checked)} />
               <span className="track" aria-hidden="true" />
