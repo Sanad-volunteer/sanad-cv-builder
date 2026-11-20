@@ -28,7 +28,7 @@ export default function LangPick({ lang, onPick, onBack }) {
             </button>
           ))}
         </div>
-        <p className="lp-note">يمكنك تغيير اللغة لاحقاً من أعلى النموذج.</p>
+        <p className="lp-note">يمكنك تغيير اللغة لاحقاً من أعلى النموذج</p>
       </section>
     </main>
   )
