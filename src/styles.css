@@ -519,3 +519,13 @@ button:not(:disabled):active,.btn:active:not(:disabled),.back:active,.add:active
 /* sub-section heading inside a card / an entry */
 .subsec{margin:6px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;font-weight:700;color:var(--navy)}
 .subsec:first-child{margin-top:0;padding-top:0;border-top:0}
+
+/* wider form column, smaller live CV preview (desktop only) */
+@media(min-width:901px){
+  .layout{grid-template-columns:minmax(0,1.9fr) minmax(0,.8fr);max-width:1320px}
+  .layout .side .paper{zoom:.7}
+}
+@media print{.layout .side .paper{zoom:1}}
+
+/* each entry (language 1, experience 2, ...) gets a coloured header bar like the page header */
+.entry-h{background:var(--navy);color:#fff;margin:-14px -14px 14px;padding:10px 14px;border-radius:11px 11px 0 0}
