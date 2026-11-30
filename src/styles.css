@@ -3543,17 +3543,13 @@ button:not(:disabled):active,
 
 .subsec {
   margin: 6px 0 0;
-  padding-top: 12px;
-  border-top: 1px dashed var(--line);
+  padding: 9px 14px;
+  background: #EEEDF8;
+  border: 1px solid var(--line);
+  border-radius: 10px;
   font-size: 13px;
   font-weight: 700;
   color: var(--navy);
-}
-
-.subsec:first-child {
-  margin-top: 0;
-  padding-top: 0;
-  border-top: 0;
 }
 
 /* wider form column, smaller live CV preview (desktop only) */
