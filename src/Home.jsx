@@ -32,7 +32,7 @@ export default function Home({ go, analyze = false }) {
         </div>
       ) : (
         <>
-          {/* الخيار «ب»: عنوان + زر واضح، ثم ثلاث خطوات توضّح قِصر العملية */}
+          {}
           <div className="hero">
             <h2>سيرتك الذاتية في 10 دقائق</h2>
             <ol className="how" aria-label="خطوات الإنشاء">
@@ -40,7 +40,7 @@ export default function Home({ go, analyze = false }) {
               <li>ادخل بياناتك وخبراتك</li>
               <li>حمّل سيرتك الذاتية أو أرسلها بالبريد</li>
             </ol>
-            <button type="button" className="btn hero-cta" onClick={() => go('create')}>أنشئ سيرتي الآن ←</button>
+            <button type="button" className="btn hero-cta" onClick={() => go('create')}>إنشاء CV</button>
           </div>
         </>
       )}
