@@ -1,9 +1,9 @@
 import icon from './assets/analyze-icon.png'
 import mascot from './assets/sanad-mascot.svg'
 
-export default function Home({ go }) {
+export default function Home({ go, analyze = false }) {
   return (
-    <section className="home">
+    <section className={analyze ? 'home' : 'home solo'}>
       <div className="hello">
         <img className="mascot" src={mascot} alt="شخصية سند الشباب" />
         <div className="cloud" role="status">
@@ -17,18 +17,34 @@ export default function Home({ go }) {
           </div>
         </div>
       </div>
-      <div className="opts">
-        <button type="button" className="opt" onClick={() => go('create')}>
-          <span className="ic">✎</span>
-          <span className="t">أنشئ سيرة ذاتية جديدة</span>
-          <span className="d">املأ أقسام السيرة الذاتية واحصل عليها كملف PDF أو Word</span>
-        </button>
-        <button type="button" className="opt b" onClick={() => go('analyze')}>
-          <span className="ic"><img src={icon} alt="" /></span>
-          <span className="t">حلّل سيرتي الذاتية</span>
-          <span className="d">عندك CV جاهزة ؟ ارفعها وحاول تحسنها</span>
-        </button>
-      </div>
+      {analyze ? (
+        <div className="opts">
+          <button type="button" className="opt" onClick={() => go('create')}>
+            <span className="ic">✎</span>
+            <span className="t">أنشئ سيرة ذاتية جديدة</span>
+            <span className="d">املأ أقسام السيرة الذاتية واحصل عليها كملف PDF أو Word.</span>
+          </button>
+          <button type="button" className="opt b" onClick={() => go('analyze')}>
+            <span className="ic"><img src={icon} alt="" /></span>
+            <span className="t">حلّل سيرتي الذاتية</span>
+            <span className="d">ارفع سيرتك الحالية واحصل على نسبة المطابقة والكلمات المفتاحية الناقصة واقتراحات لوظيفة محددة.</span>
+          </button>
+        </div>
+      ) : (
+        <>
+          {/* الخيار «ب»: عنوان + زر واضح، ثم ثلاث خطوات توضّح قِصر العملية */}
+          <div className="hero">
+            <h2>سيرتك الذاتية جاهزة في 10 دقائق</h2>
+            <p>اكتب بالعربية أو الإنجليزية، واختر القالب، ثم حمّلها بصيغة متوافقة مع أنظمة الفرز الآلي.</p>
+            <button type="button" className="btn hero-cta" onClick={() => go('create')}>أنشئ سيرتي الآن ←</button>
+          </div>
+          <ol className="how" aria-label="خطوات الإنشاء">
+            <li><span className="hn">1</span><b>اختر اللغة والقالب</b><span>عربي أو إنجليزي، وقالب يناسبك</span></li>
+            <li><span className="hn">2</span><b>املأ 7 خطوات سهلة</b><span>بياناتك وخبراتك ومهاراتك</span></li>
+            <li><span className="hn">3</span><b>حمّل أو أرسلها بالبريد</b><span>PDF أو Word بنقرة واحدة</span></li>
+          </ol>
+        </>
+      )}
       <ul className="feats" aria-label="مزايا الأداة">
         <li className="f1"><span className="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" /></svg></span><b>متوافقة مع ATS</b><span>تمرّ من أنظمة الفرز الآلي</span></li>
         <li className="f2"><span className="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" /></svg></span><b>عربي وإنجليزي</b><span>اكتب سيرتك بلغتك</span></li>

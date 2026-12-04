@@ -3607,3 +3607,18 @@ button:not(:disabled):active,
 .top .logo img {
   height: 34px;
 }
+
+/* ---- الصفحة الرئيسية (الخيار ب): عنوان + زر + ثلاث خطوات ---- */
+.hero{grid-area:opts;text-align:start}
+.hero h2{font-size:clamp(26px,4.2vw,40px);line-height:1.35;margin:0 0 10px;color:var(--navy)}
+.hero p{margin:0 0 22px;font-size:16px;line-height:1.9;color:var(--mut);max-width:34em}
+.hero .hero-cta{width:auto;padding:14px 32px;font-size:17px;background:var(--orange);color:var(--ink);box-shadow:0 6px 0 rgba(26,20,100,.14)}
+.hero .hero-cta:hover:not(:disabled){filter:brightness(1.05)}
+.how{grid-area:how;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.how li{display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-align:start}
+.how .hn{width:30px;height:30px;border-radius:50%;background:var(--orange);color:var(--ink);font-weight:800;display:grid;place-items:center;margin-bottom:6px}
+.how b{color:var(--navy);font-size:16px}
+.how li span:not(.hn){font-size:13px;color:var(--mut)}
+.home.solo{margin-top:0}
+@media(min-width:901px){.home.solo{grid-template-areas:"opts hello" "how how" "feat feat";row-gap:30px}}
+@media(max-width:900px){.hero{text-align:center;margin-bottom:22px}.hero p{margin-inline:auto}.how{grid-template-columns:1fr;margin-top:18px}}
