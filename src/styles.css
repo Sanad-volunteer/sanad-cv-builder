@@ -3621,3 +3621,4 @@ button:not(:disabled):active,
 .home.solo{margin-top:0}
 @media(min-width:901px){.home.solo{grid-template-areas:"opts hello" "feat feat";row-gap:30px}}
 @media(min-width:901px){.home.solo{row-gap:72px;padding-top:28px;padding-bottom:56px}}
+@media(min-width:901px){.hero h2,.hero .how{position:relative;top:-28px}}
