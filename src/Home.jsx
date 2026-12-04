@@ -34,15 +34,14 @@ export default function Home({ go, analyze = false }) {
         <>
           {/* الخيار «ب»: عنوان + زر واضح، ثم ثلاث خطوات توضّح قِصر العملية */}
           <div className="hero">
-            <h2>سيرتك الذاتية جاهزة في 10 دقائق</h2>
-            <p>اكتب بالعربية أو الإنجليزية، واختر القالب، ثم حمّلها بصيغة متوافقة مع أنظمة الفرز الآلي.</p>
+            <h2>سيرتك الذاتية في 10 دقائق</h2>
+            <ol className="how" aria-label="خطوات الإنشاء">
+              <li>اختر اللغة والقالب</li>
+              <li>املأ 7 خطوات سهلة</li>
+              <li>حمّل أو أرسلها بالبريد</li>
+            </ol>
             <button type="button" className="btn hero-cta" onClick={() => go('create')}>أنشئ سيرتي الآن ←</button>
           </div>
-          <ol className="how" aria-label="خطوات الإنشاء">
-            <li><span className="hn">1</span><b>اختر اللغة والقالب</b><span>عربي أو إنجليزي، وقالب يناسبك</span></li>
-            <li><span className="hn">2</span><b>املأ 7 خطوات سهلة</b><span>بياناتك وخبراتك ومهاراتك</span></li>
-            <li><span className="hn">3</span><b>حمّل أو أرسلها بالبريد</b><span>PDF أو Word بنقرة واحدة</span></li>
-          </ol>
         </>
       )}
       <ul className="feats" aria-label="مزايا الأداة">

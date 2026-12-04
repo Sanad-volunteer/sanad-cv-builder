@@ -1,5 +1,5 @@
 import { createContext, lazy, Suspense, useContext, useDeferredValue, useEffect, useId, useRef, useState } from 'react'
-import logo from './assets/sanad-logo.svg'
+import logo from './assets/sanad-logo-light.svg'
 import Preview, { MONTH_NAMES, LEVELS, EDU_LEVELS } from './Preview.jsx'
 import LangPick from './LangPick.jsx'
 import TplPick from './TplPick.jsx'
