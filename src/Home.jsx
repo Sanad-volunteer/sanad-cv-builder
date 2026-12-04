@@ -37,8 +37,8 @@ export default function Home({ go, analyze = false }) {
             <h2>سيرتك الذاتية في 10 دقائق</h2>
             <ol className="how" aria-label="خطوات الإنشاء">
               <li>اختر اللغة والقالب</li>
-              <li>املأ 7 خطوات سهلة</li>
-              <li>حمّل أو أرسلها بالبريد</li>
+              <li>ادخل بياناتك وخبراتك</li>
+              <li>حمّل سيرتك الذاتية أو أرسلها بالبريد</li>
             </ol>
             <button type="button" className="btn hero-cta" onClick={() => go('create')}>أنشئ سيرتي الآن ←</button>
           </div>
