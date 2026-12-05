@@ -38,9 +38,9 @@ export default function Home({ go, analyze = false }) {
             <ol className="how" aria-label="خطوات الإنشاء">
               <li>اختر اللغة والقالب</li>
               <li>ادخل بياناتك وخبراتك</li>
-              <li>حمّل سيرتك الذاتية أو أرسلها بالبريد</li>
+              <li>حمّل سيرتك الذاتية أو أرسلها إلى بريدك</li>
             </ol>
-            <button type="button" className="btn hero-cta" onClick={() => go('create')}>إنشاء CV</button>
+            <button type="button" className="btn hero-cta" onClick={() => go('create')}>إنشاء CV الآن</button>
           </div>
         </>
       )}
