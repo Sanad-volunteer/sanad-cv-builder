@@ -3067,12 +3067,7 @@ button:not(:disabled):active,
   box-shadow: 0 6px 14px -4px var(--acc);
 }
 
-.feats li:nth-child(1) svg,
-.feats li:nth-child(3) svg {
-  stroke: var(--navy);
-}
-
-.feats li:nth-child(2) svg {
+.feats li svg {
   stroke: #fff;
 }
 
@@ -3620,5 +3615,9 @@ button:not(:disabled):active,
 @media(max-width:900px){.hero{text-align:start;margin-bottom:22px}.how{margin-inline:auto}.hero .hero-cta{display:block;margin-inline:auto}}
 .home.solo{margin-top:0}
 @media(min-width:901px){.home.solo{grid-template-areas:"opts hello" "feat feat";row-gap:30px}}
+
+/* مساحة تنفّس: الشريط السفلي ينزل بعيداً عن الجزء العلوي (يسمح بالتمرير) */
 @media(min-width:901px){.home.solo{row-gap:72px;padding-top:28px;padding-bottom:56px}}
+
+/* رفع العنوان والنقاط قليلاً إلى الأعلى (الزر يبقى مكانه) */
 @media(min-width:901px){.hero h2,.hero .how{position:relative;top:-28px}}
